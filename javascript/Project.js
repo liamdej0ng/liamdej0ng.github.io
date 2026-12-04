@@ -31,11 +31,42 @@ function getGreeting(hour) {
 
     return "Goedenavond";
 }
+const countdownElement = document.getElementById("countdown");  
+
+if (countdownElement) {
+    const countdownDate = new Date("2026-12-18T12:00:00").getTime();
+
+    function updateCountdown() {
+        const distance = countdownDate - new Date().getTime();
+
+        if (distance <= 0) {
+            countdownElement.parentElement.remove();
+            window.clearInterval(countdownTimer);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.textContent = days + " dagen " + hours + " uur " +
+            minutes + " minuten " + seconds + " seconden";
+    }
+
+    const countdownTimer = window.setInterval(updateCountdown, 1000);
+    updateCountdown();
+}
 
 const currentHour = new Date().getHours();
 const greetingText = getGreeting(currentHour) + "! Welkom bij mijn portfolio.";
+const isHomePage = window.location.pathname === "/" ||
+    window.location.pathname.endsWith("/index.html");
 
-window.alert(greetingText);
+if (isHomePage && sessionStorage.getItem("greeting-shown") !== "yes") {
+    window.alert(greetingText);
+    sessionStorage.setItem("greeting-shown", "yes");
+}
 
 const cookieConsentKey = "cookie-consent";
 let cookieConsent = localStorage.getItem(cookieConsentKey);
