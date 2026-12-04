@@ -65,16 +65,6 @@ td {
     text-align: left;
 }
 
-#foto5 {
-    display: block;
-    width: 420px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 0;
-    border: 2px solid #333;
-    margin: 20px auto 0;
-}
-
 main {
     flex: 1;
 }
@@ -88,30 +78,21 @@ footer {
 }
 
 #copyright {
-    margin: 0;
+    margin: 0 auto;
     width: 100%;
     max-width: 360px;
-    margin-left: auto;
-    margin-right: auto;
     font-size: 16px;
     line-height: 1.5;
     background-color: #fff;
 }
-footer p{
-    height: 20px;
-    margin-bottom: 20px;
-}
 
-/* Op een telefoon (scherm 768px of kleiner) */
 @media (max-width: 768px) {
 
-    /* Tabel: kleinere tekst zodat hij past */
     th,
     td {
         font-size: 15px;
     }
 
-    /* Footer-tekst mag op twee regels */
     footer p {
         height: auto;
     }

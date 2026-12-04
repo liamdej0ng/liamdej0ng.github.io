@@ -9,60 +9,65 @@ function setTheme(isDarkMode) {
 
 setTheme(savedTheme === "dark");
 
-themeToggle.addEventListener("click", () => {
-    const isDarkMode = !document.documentElement.classList.contains("dark-mode");
-    setTheme(isDarkMode);
-    localStorage.setItem(themePreferenceKey, isDarkMode ? "dark" : "light");
+themeToggle.addEventListener("click", function () {
+    const isDarkMode = document.documentElement.classList.contains("dark-mode");
+    setTheme(!isDarkMode);
+    localStorage.setItem(themePreferenceKey, isDarkMode ? "light" : "dark");
     console.log("De gebruiker heeft op de dark mode knop geklikt.");
 });
 
 function getGreeting(hour) {
-    if (hour < 6) return "Goedenacht";
-    if (hour < 12) return "Goedemorgen";
-    if (hour < 18) return "Goedemiddag";
+    if (hour < 6) {
+        return "Goedenacht";
+    }
+
+    if (hour < 12) {
+        return "Goedemorgen";
+    }
+
+    if (hour < 18) {
+        return "Goedemiddag";
+    }
+
     return "Goedenavond";
 }
 
-const greetingText = getGreeting(new Date().getHours()) + "! Welkom bij mijn portfolio.";
+const currentHour = new Date().getHours();
+const greetingText = getGreeting(currentHour) + "! Welkom bij mijn portfolio.";
 
+window.alert(greetingText);
 
-const greetingShownKey = "greeting-shown";
-if (sessionStorage.getItem(greetingShownKey) === null) {
-    window.alert(greetingText);
-    sessionStorage.setItem(greetingShownKey, "yes");
-}
-
-const cookieConsentKey = "cookie-consent-v2";
-let cookieConsent = sessionStorage.getItem(cookieConsentKey);
+const cookieConsentKey = "cookie-consent";
+let cookieConsent = localStorage.getItem(cookieConsentKey);
 
 if (cookieConsent === null) {
-    cookieConsent = window.confirm(
-        "Deze website gebruikt cookies op alle pagina's. " +
-        "Wil je cookies toestaan? Kies OK om toe te staan of Annuleren om te weigeren."
-    ) ? "accepted" : "denied";
-    sessionStorage.setItem(cookieConsentKey, cookieConsent);
+    const message = "Deze website gebruikt cookies op alle pagina's. " +
+        "Wil je cookies toestaan?";
+    cookieConsent = window.confirm(message) ? "accepted" : "denied";
+    localStorage.setItem(cookieConsentKey, cookieConsent);
 }
 
-// Cookie-keuze in de console zetten
 if (cookieConsent === "accepted") {
-    console.log("De gebruiker heeft de cookie popup geaccepteerd.");
+    console.log("De gebruiker heeft de cookies geaccepteerd.");
 } else {
     console.log("De gebruiker heeft de cookies geweigerd.");
 }
 
-// Bij elk plaatje: als je er met de muis overheen gaat, komt er een bericht in de console
-const plaatjes = document.querySelectorAll("img");
-for (const plaatje of plaatjes) {
-    plaatje.addEventListener("mouseenter", () => {
-        console.log("De gebruiker hovert over het plaatje: " + plaatje.alt);
-    });
-}
+const pictures = document.querySelectorAll("img");
 
-// Hamburgermenu: klik op de knop = class "open" op de <nav> aan of uit
-const menuKnop = document.getElementById("menu-knop");
+pictures.forEach(function (picture) {
+    picture.addEventListener("mouseenter", function () {
+        console.log("De gebruiker hovert over het plaatje: " + picture.alt);
+    });
+});
+
+const menuButton = document.getElementById("menu-knop");
 const navbar = document.querySelector("nav");
 
-menuKnop.addEventListener("click", () => {
+menuButton.addEventListener("click", function () {
     navbar.classList.toggle("open");
     console.log("De gebruiker heeft op de menuknop geklikt.");
 });
+
+console.log("De gebruiker heeft de pagina geladen.");
+
