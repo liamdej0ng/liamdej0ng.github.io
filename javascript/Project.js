@@ -25,13 +25,14 @@ if (countdownElement) {
     updateCountdown();
 }
 
-const themePreferenceKey = "theme-preference";
+const themePreferenceKey = "theme-preference-v2";
 const themeToggle = document.getElementById("theme-toggle");
 const savedTheme = localStorage.getItem(themePreferenceKey);
 
 function setTheme(isDarkMode) {
     document.documentElement.classList.toggle("dark-mode", isDarkMode);
     themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+    themeToggle.textContent = isDarkMode ? "Lichte modus" : "Donkere modus";
 }
 
 setTheme(savedTheme === "dark");

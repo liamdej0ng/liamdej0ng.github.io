@@ -8,8 +8,8 @@ nav {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #fff;
-    border: 2px solid #333;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
 }
 nav ul {
     display: flex;
@@ -21,7 +21,7 @@ nav ul {
 nav li {
     flex: 1;
     text-align: center;
-    border-right: 1px solid #d71a1a;
+    border-right: 1px solid var(--accent);
 }
 nav li.logo {
     flex: 0 0 auto;
@@ -43,13 +43,13 @@ nav li:last-child {
 nav a {
     display: block;
     padding: 14px 20px;
-    color: #333;
+    color: var(--text);
     font-weight: bold;
     text-decoration: none;
 }
 nav a:hover {
-    background-color: #f01313;
-    color: white;
+    background-color: var(--hover-background);
+    color: var(--accent-text);
 }
 
 table {
@@ -60,7 +60,7 @@ table {
 
 th,
 td {
-    border: 1px solid #333;
+    border: 1px solid var(--border);
     padding: 10px;
     text-align: left;
 }
@@ -70,8 +70,8 @@ main {
 }
 
 footer {
-    background-color: #fff;
-    border-top: 2px solid #333;
+    background-color: var(--surface);
+    border-top: 2px solid var(--border);
     padding: 15px 20px;
     margin-top: auto;
     text-align: center;
@@ -83,7 +83,7 @@ footer {
     max-width: 360px;
     font-size: 16px;
     line-height: 1.5;
-    background-color: #fff;
+    background-color: var(--surface);
 }
 
 @media (max-width: 768px) {
