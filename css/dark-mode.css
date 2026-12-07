@@ -1,15 +1,32 @@
-html,
-body,
-body * {
-    background-color: #fff !important;
-    color: #000 !important;
+:root {
+    color-scheme: only light;
+    --page-background: #fff;
+    --surface: #fff;
+    --text: #333;
+    --border: #333;
+    --accent: #d71a1a;
+    --hover-background: #f01313;
+    --accent-text: #fff;
+    --button-background: #f0f0f0;
 }
 
-html.dark-mode,
-html.dark-mode body,
-html.dark-mode body * {
-    background-color: #000 !important;
-    color: #fff !important;
+html.dark-mode {
+    color-scheme: only dark;
+    --page-background: #121212;
+    --surface: #1e1e1e;
+    --text: #f2f2f2;
+    --border: #888;
+    --accent: #ff7278;
+    --button-background: #333;
+}
+
+html {
+    background-color: var(--page-background);
+}
+
+body {
+    background-color: var(--page-background);
+    color: var(--text);
 }
 
 .theme-toggle-container {
@@ -20,21 +37,16 @@ html.dark-mode body * {
 
 .theme-toggle {
     padding: 14px 20px;
-    border: 1px solid #333;
+    border: 1px solid var(--border);
     border-radius: 4px;
-    background-color: #f0f0f0 !important;
-    color: #000 !important;
+    background-color: var(--button-background);
+    color: var(--text);
     font: inherit;
     font-weight: bold;
     cursor: pointer;
 }
 
-html.dark-mode .theme-toggle {
-    background-color: #333 !important;
-    color: #fff !important;
-}
-
 .theme-toggle:hover {
-    background-color: #f01313 !important;
-    color: #fff !important;
+    background-color: var(--hover-background);
+    color: var(--accent-text);
 }
