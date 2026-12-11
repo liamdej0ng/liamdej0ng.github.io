@@ -1,6 +1,11 @@
-const countdownElement = document.getElementById("countdown");
+//#region Countdown
+function initializeCountdown() {
+    const countdownElement = document.getElementById("countdown");
 
-if (countdownElement) {
+    if (!countdownElement) {
+        return;
+    }
+
     const countdownDate = new Date(2026, 11, 18, 12, 0, 0).getTime();
 
     function updateCountdown() {
@@ -24,26 +29,32 @@ if (countdownElement) {
     const countdownTimer = window.setInterval(updateCountdown, 1000);
     updateCountdown();
 }
+//#endregion
 
-const themePreferenceKey = "theme-preference-v2";
-const themeToggle = document.getElementById("theme-toggle");
-const savedTheme = localStorage.getItem(themePreferenceKey);
+//#region Theme toggle
+function initializeThemeToggle() {
+    const themePreferenceKey = "theme-preference-v2";
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem(themePreferenceKey);
 
-function setTheme(isDarkMode) {
-    document.documentElement.classList.toggle("dark-mode", isDarkMode);
-    themeToggle.setAttribute("aria-pressed", String(isDarkMode));
-    themeToggle.textContent = isDarkMode ? "Lichte modus" : "Donkere modus";
+    function setTheme(isDarkMode) {
+        document.documentElement.classList.toggle("dark-mode", isDarkMode);
+        themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+        themeToggle.textContent = isDarkMode ? "Lichte modus" : "Donkere modus";
+    }
+
+    setTheme(savedTheme === "dark");
+
+    themeToggle.addEventListener("click", function () {
+        const isDarkMode = document.documentElement.classList.contains("dark-mode");
+        setTheme(!isDarkMode);
+        localStorage.setItem(themePreferenceKey, isDarkMode ? "light" : "dark");
+        console.log("De gebruiker heeft op de dark mode knop geklikt.");
+    });
 }
+//#endregion
 
-setTheme(savedTheme === "dark");
-
-themeToggle.addEventListener("click", function () {
-    const isDarkMode = document.documentElement.classList.contains("dark-mode");
-    setTheme(!isDarkMode);
-    localStorage.setItem(themePreferenceKey, isDarkMode ? "light" : "dark");
-    console.log("De gebruiker heeft op de dark mode knop geklikt.");
-});
-
+//#region Greeting
 function getGreeting(hour) {
     if (hour < 6) {
         return "Goedenacht";
@@ -59,47 +70,71 @@ function getGreeting(hour) {
 
     return "Goedenavond";
 }
-const currentHour = new Date().getHours();
-const greetingText = getGreeting(currentHour) + "! Welkom bij mijn portfolio.";
-const isHomePage = window.location.pathname === "/" ||
-    window.location.pathname.toLowerCase() === "/index.html";
 
-if (isHomePage && sessionStorage.getItem("greeting-shown") !== "yes") {
-    window.alert(greetingText);
-    sessionStorage.setItem("greeting-shown", "yes");
+function showGreeting() {
+    const isHomePage = window.location.pathname === "/" ||
+        window.location.pathname.toLowerCase() === "/index.html";
+
+    if (isHomePage && sessionStorage.getItem("greeting-shown") !== "yes") {
+        const greetingText = getGreeting(new Date().getHours()) +
+            "! Welkom bij mijn portfolio.";
+        window.alert(greetingText);
+        sessionStorage.setItem("greeting-shown", "yes");
+    }
 }
+//#endregion
 
-const cookieConsentKey = "cookie-consent";
-let cookieConsent = localStorage.getItem(cookieConsentKey);
+//#region Cookie consent
+function initializeCookieConsent() {
+    const cookieConsentKey = "cookie-consent";
+    let cookieConsent = localStorage.getItem(cookieConsentKey);
 
-if (cookieConsent === null) {
-    const message = "Deze website gebruikt cookies op alle pagina's. " +
-        "Wil je cookies toestaan?";
-    cookieConsent = window.confirm(message) ? "accepted" : "denied";
-    localStorage.setItem(cookieConsentKey, cookieConsent);
+    if (cookieConsent === null) {
+        const message = "Deze website gebruikt cookies op alle pagina's. " +
+            "Wil je cookies toestaan?";
+        cookieConsent = window.confirm(message) ? "accepted" : "denied";
+        localStorage.setItem(cookieConsentKey, cookieConsent);
+    }
+
+    if (cookieConsent === "accepted") {
+        console.log("De gebruiker heeft de cookies geaccepteerd.");
+    } else {
+        console.log("De gebruiker heeft de cookies geweigerd.");
+    }
 }
+//#endregion
 
-if (cookieConsent === "accepted") {
-    console.log("De gebruiker heeft de cookies geaccepteerd.");
-} else {
-    console.log("De gebruiker heeft de cookies geweigerd.");
-}
+//#region Image hover logging
+function initializeImageHoverLogging() {
+    const pictures = document.querySelectorAll("img");
 
-const pictures = document.querySelectorAll("img");
-
-pictures.forEach(function (picture) {
-    picture.addEventListener("mouseenter", function () {
-        console.log("De gebruiker hovert over het plaatje: " + picture.alt);
+    pictures.forEach(function (picture) {
+        picture.addEventListener("mouseenter", function () {
+            console.log("De gebruiker hovert over het plaatje: " + picture.alt);
+        });
     });
-});
+}
+//#endregion
 
-const menuButton = document.getElementById("menu-knop");
-const navbar = document.querySelector("nav");
+//#region Mobile menu
+function initializeMobileMenu() {
+    const menuButton = document.getElementById("menu-knop");
+    const navbar = document.querySelector("nav");
 
-menuButton.addEventListener("click", function () {
-    navbar.classList.toggle("open");
-    console.log("De gebruiker heeft op de menuknop geklikt.");
-});
+    menuButton.addEventListener("click", function () {
+        navbar.classList.toggle("open");
+        console.log("De gebruiker heeft op de menuknop geklikt.");
+    });
+}
+//#endregion
+
+//#region Page initialization
+initializeCountdown();
+initializeThemeToggle();
+showGreeting();
+initializeCookieConsent();
+initializeImageHoverLogging();
+initializeMobileMenu();
 
 console.log("De gebruiker heeft de pagina geladen.");
-
+//#endregion
